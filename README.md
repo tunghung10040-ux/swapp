@@ -5,6 +5,7 @@
 
 📥 **[Tải về phiên bản mới nhất / Download Latest (Swapp-Setup-v1.0.exe)](https://github.com)**
 
+![Uploading Swapp-ezgif.com-video-to-gif-converter.gif…]()
 ---
 
 ### Giới thiệu / Overview
