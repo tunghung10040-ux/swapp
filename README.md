@@ -7,6 +7,8 @@
 
 📥 **[Tải về phiên bản mới nhất / Download Latest](https://github.com/tunghung10040-ux/swapp/releases/latest)**
 
+<img width="800" height="539" alt="swapp_x2_final" src="https://github.com/user-attachments/assets/5ca165a6-e99b-4b8f-a101-d083e57ac366" />
+
 ---
 
 ## Tiếng Việt
