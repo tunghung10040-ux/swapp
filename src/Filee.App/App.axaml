@@ -1,0 +1,152 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:Filee.App"
+             x:Class="Filee.App.App"
+             Name="Swapp"
+             RequestedThemeVariant="Dark">
+
+  <Application.DataTemplates>
+    <!-- Maps FooPageViewModel → FooPage view (see ViewLocator.cs). -->
+    <local:ViewLocator />
+  </Application.DataTemplates>
+
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://Swapp/Styles/Icons.axaml" />
+        <ResourceInclude Source="avares://Swapp/Styles/Brands.axaml" />
+        <ResourceInclude Source="avares://Swapp/Styles/SwappTheme.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <!-- The Theme page's colour picker shows only the spectrum: no empty tab strip above it. Set here because its
+           flyout looks resources up outside the page. -->
+      <x:Double x:Key="ColorViewTabStripHeight">0</x:Double>
+      <!-- The picker's own panels draw their background and borders from these: clear, so the card (the
+           FlyoutPresenter.nopadding style below) is the only surface and no stray lines show. -->
+      <SolidColorBrush x:Key="ColorViewContentBackgroundBrush" Color="Transparent" />
+      <SolidColorBrush x:Key="ColorViewContentBorderBrush" Color="Transparent" />
+      <SolidColorBrush x:Key="ColorViewTabBorderBrush" Color="Transparent" />
+    </ResourceDictionary>
+  </Application.Resources>
+
+  <Application.Styles>
+    <FluentTheme>
+      <FluentTheme.Palettes>
+        <ColorPaletteResources x:Key="Light" Accent="#0891B2" />
+        <ColorPaletteResources x:Key="Dark" Accent="#22D3EE" />
+      </FluentTheme.Palettes>
+    </FluentTheme>
+    <StyleInclude Source="avares://Avalonia.Controls.ColorPicker/Themes/Fluent/Fluent.xaml" />
+    <!-- ColorSpectrum handles arrow keys but does not enable keyboard focus by default. -->
+    <Style Selector="ColorSpectrum">
+      <Setter Property="Focusable" Value="True" />
+    </Style>
+    <Style Selector="TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    </Style>
+    <Style Selector="PathIcon">
+      <Setter Property="Foreground" Value="{DynamicResource IconBrush}" />
+    </Style>
+    <Style Selector="Button, CheckBox">
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    </Style>
+    <!-- The colour picker's flyout (class nopadding) draws a fixed 48 px tab strip background: gone with the strip. -->
+    <Style Selector="FlyoutPresenter.nopadding Border#TabBackgroundBorder">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="FlyoutPresenter.nopadding Border#ContentBackgroundBorder">
+      <Setter Property="Margin" Value="0" />
+    </Style>
+    <!-- The tab strip is hidden, but its selected tab still drew an accent line along the top of the card. -->
+    <Style Selector="FlyoutPresenter.nopadding TabItem /template/ Border#PART_SelectedPipe">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="FlyoutPresenter.nopadding TabItem:selected /template/ Border#PART_SelectedPipe">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <!-- Every flyout's card (the colour picker, the icon picker, the list of running apps): the page's surface with the
+         theme's soft corners and a faint outline. Without it a flyout kept Avalonia's own grey, which ignored the
+         accent tint of Material You and of a theme's surface colour. -->
+    <Style Selector="FlyoutPresenter">
+      <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource SubtleBorderBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="{DynamicResource SoftRadius}" />
+    </Style>
+    <!-- The spectrum square follows the theme's softness too. -->
+    <Style Selector="FlyoutPresenter.nopadding ColorSpectrum">
+      <Setter Property="CornerRadius" Value="{DynamicResource SoftRadiusSmall}" />
+    </Style>
+    <!-- The swatch button on the pages: soft corners, a quiet outline, and a card colour around the swatch so a white
+         one still shows. -->
+    <Style Selector="ColorPicker">
+      <Setter Property="CornerRadius" Value="{DynamicResource SoftRadiusSmall}" />
+    </Style>
+    <Style Selector="ColorPicker /template/ DropDownButton">
+      <Setter Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource SubtleBorderBrush}" />
+      <Setter Property="BorderThickness" Value="1.5" />
+    </Style>
+    <StyleInclude Source="avares://Swapp/Styles/Soft.axaml" />
+    <StyleInclude Source="avares://Swapp/Styles/Controls.axaml" />
+    <StyleInclude Source="avares://Swapp/Styles/TagEditor.axaml" />
+
+    <!-- ===== Swapp glass look ===== -->
+    <Style Selector="TextBlock.h1">
+      <Setter Property="FontSize" Value="28" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="LetterSpacing" Value="-0.5" />
+    </Style>
+    <Style Selector="TextBlock.h2">
+      <Setter Property="FontSize" Value="17" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="TextBlock.muted, TextBlock.caption">
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    </Style>
+    <Style Selector="TextBlock.caption.danger">
+      <Setter Property="Foreground" Value="{DynamicResource DangerBrush}" />
+    </Style>
+
+    <Style Selector="Border.card">
+      <Setter Property="Background" Value="{DynamicResource SwappCardBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource SubtleBorderBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="{DynamicResource SoftRadius}" />
+      <Setter Property="BoxShadow" Value="{DynamicResource SwappCardShadow}" />
+    </Style>
+
+    <!-- Primary button: glossy cyan like the logo's top arrow, with dark text for contrast. -->
+    <Style Selector="Button.accent /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource SwappAccentGradient}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource AccentEdgeBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}" />
+    </Style>
+    <Style Selector="Button.accent:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource SwappAccentHoverGradient}" />
+      <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}" />
+    </Style>
+    <Style Selector="Button.accent TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Button.accent PathIcon">
+      <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}" />
+    </Style>
+    <Style Selector="Button.accent:disabled /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource ButtonBackgroundDisabled}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource ButtonBorderBrushDisabled}" />
+    </Style>
+    <Style Selector="Button:disabled TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource ButtonForegroundDisabled}" />
+    </Style>
+    <Style Selector="Button:disabled PathIcon">
+      <Setter Property="Foreground" Value="{DynamicResource ButtonForegroundDisabled}" />
+    </Style>
+    <!-- Keyboard focus stays easy to see on the glass. -->
+    <Style Selector="Button:focus-visible /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="BorderBrush" Value="{DynamicResource FocusRingBrush}" />
+      <Setter Property="BorderThickness" Value="2" />
+    </Style>
+  <StyleInclude Source='/Styles/DarkMenus.axaml' /></Application.Styles>
+</Application>

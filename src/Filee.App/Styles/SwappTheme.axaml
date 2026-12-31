@@ -1,0 +1,241 @@
+<!-- Swapp's colours, one set per theme variant. Kept in a merged dictionary of its own: ThemeService writes and
+     removes Application.Resources.ThemeDictionaries, which would drop these. -->
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Dark">
+      <SolidColorBrush x:Key="PageBrush" Color="#050A15" />
+      <SolidColorBrush x:Key="SurfaceBrush" Color="#0C172C" />
+      <SolidColorBrush x:Key="SurfaceAltBrush" Color="#091325" />
+      <SolidColorBrush x:Key="SubtleBorderBrush" Color="#213556" />
+      <SolidColorBrush x:Key="TextPrimaryBrush" Color="#F8FAFC" />
+      <SolidColorBrush x:Key="TextSecondaryBrush" Color="#A9B8D0" />
+      <SolidColorBrush x:Key="IconBrush" Color="#E2E8F0" />
+      <SolidColorBrush x:Key="AccentBrush" Color="#22D3EE" />
+      <SolidColorBrush x:Key="AccentStrongBrush" Color="#67E8F9" />
+      <SolidColorBrush x:Key="AccentSoftBrush" Color="#3D22D3EE" />
+      <SolidColorBrush x:Key="AccentFaintBrush" Color="#1622D3EE" />
+      <SolidColorBrush x:Key="OnAccentBrush" Color="#03121F" />
+      <SolidColorBrush x:Key="DangerBrush" Color="#FB7185" />
+      <SolidColorBrush x:Key="SuccessBrush" Color="#34D399" />
+      <SolidColorBrush x:Key="AccentEdgeBrush" Color="#A5F3FC" />
+      <SolidColorBrush x:Key="FocusRingBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="NavHoverBrush" Color="#142A4A" />
+      <SolidColorBrush x:Key="ButtonBackground" Color="#152647" />
+      <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#1D3461" />
+      <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#112040" />
+      <SolidColorBrush x:Key="ButtonBackgroundDisabled" Color="#0E1A30" />
+      <SolidColorBrush x:Key="ButtonForeground" Color="#F8FAFC" />
+      <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="#F8FAFC" />
+      <SolidColorBrush x:Key="ButtonForegroundPressed" Color="#F8FAFC" />
+      <SolidColorBrush x:Key="ButtonForegroundDisabled" Color="#7486A3" />
+      <SolidColorBrush x:Key="ButtonBorderBrush" Color="#2A4470" />
+      <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="#4A7BB8" />
+      <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="#22D3EE" />
+      <SolidColorBrush x:Key="ButtonBorderBrushDisabled" Color="#1B2A45" />
+      <SolidColorBrush x:Key="AccentButtonForeground" Color="#03121F" />
+      <SolidColorBrush x:Key="AccentButtonForegroundPointerOver" Color="#03121F" />
+      <SolidColorBrush x:Key="AccentButtonForegroundPressed" Color="#03121F" />
+      <SolidColorBrush x:Key="TextControlBackground" Color="#081122" />
+      <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#0B172D" />
+      <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#081122" />
+      <SolidColorBrush x:Key="TextControlForeground" Color="#F8FAFC" />
+      <SolidColorBrush x:Key="TextControlForegroundPointerOver" Color="#F8FAFC" />
+      <SolidColorBrush x:Key="TextControlForegroundFocused" Color="#F8FAFC" />
+      <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="#8FA1BD" />
+      <SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver" Color="#8FA1BD" />
+      <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused" Color="#8FA1BD" />
+      <SolidColorBrush x:Key="TextControlBorderBrush" Color="#2A4470" />
+      <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#4A7BB8" />
+      <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="#22D3EE" />
+      <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundChecked" Color="#03121F" />
+      <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPointerOver" Color="#03121F" />
+      <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPressed" Color="#03121F" />
+      <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundIndeterminate" Color="#03121F" />
+      <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundIndeterminatePointerOver" Color="#03121F" />
+      <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundIndeterminatePressed" Color="#03121F" />
+      <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeUnchecked" Color="#7C93B8" />
+      <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeUncheckedPointerOver" Color="#7C93B8" />
+      <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeUncheckedPressed" Color="#7C93B8" />
+      <SolidColorBrush x:Key="ToggleSwitchKnobFillOn" Color="#03121F" />
+      <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPointerOver" Color="#03121F" />
+      <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPressed" Color="#03121F" />
+      <SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="#0E1B33" />
+      <SolidColorBrush x:Key="MenuFlyoutPresenterBackground" Color="#0D1526" />
+      <SolidColorBrush x:Key="ToolTipBackground" Color="#0E1B33" />
+      <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush" Color="#2A4470" />
+      <SolidColorBrush x:Key="MenuFlyoutPresenterBorderBrush" Color="#1E3A5F" />
+      <SolidColorBrush x:Key="ToolTipBorderBrush" Color="#2A4470" />
+      <SolidColorBrush x:Key="ToolTipForeground" Color="#F8FAFC" />
+      <SolidColorBrush x:Key="MenuFlyoutItemBackground" Color="Transparent" />
+      <SolidColorBrush x:Key="MenuFlyoutItemBackgroundPointerOver" Color="#16243D" />
+      <SolidColorBrush x:Key="MenuFlyoutItemBackgroundPressed" Color="#16243D" />
+      <SolidColorBrush x:Key="MenuFlyoutItemBackgroundDisabled" Color="Transparent" />
+      <SolidColorBrush x:Key="MenuFlyoutItemForeground" Color="#F8FAFC" />
+      <SolidColorBrush x:Key="MenuFlyoutItemForegroundPointerOver" Color="#22D3EE" />
+      <SolidColorBrush x:Key="MenuFlyoutItemForegroundPressed" Color="#22D3EE" />
+      <SolidColorBrush x:Key="MenuFlyoutItemForegroundDisabled" Color="#64748B" />
+      <SolidColorBrush x:Key="MenuFlyoutItemKeyboardAcceleratorTextForeground" Color="#F8FAFC" />
+      <SolidColorBrush x:Key="MenuFlyoutItemKeyboardAcceleratorTextForegroundPointerOver" Color="#22D3EE" />
+      <SolidColorBrush x:Key="MenuFlyoutItemKeyboardAcceleratorTextForegroundPressed" Color="#22D3EE" />
+      <SolidColorBrush x:Key="MenuFlyoutItemKeyboardAcceleratorTextForegroundDisabled" Color="#64748B" />
+      <SolidColorBrush x:Key="MenuFlyoutSubItemChevron" Color="#F8FAFC" />
+      <SolidColorBrush x:Key="MenuFlyoutSubItemChevronPointerOver" Color="#22D3EE" />
+      <SolidColorBrush x:Key="MenuFlyoutSubItemChevronPressed" Color="#22D3EE" />
+      <SolidColorBrush x:Key="MenuFlyoutSubItemChevronSubMenuOpened" Color="#22D3EE" />
+      <SolidColorBrush x:Key="MenuFlyoutSubItemChevronDisabled" Color="#64748B" />
+      <LinearGradientBrush x:Key="SwappWindowBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+        <GradientStop Offset="0" Color="#0A1730" />
+        <GradientStop Offset="0.45" Color="#060D1C" />
+        <GradientStop Offset="1" Color="#030711" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="SwappCardBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+        <GradientStop Offset="0" Color="#F2132443" />
+        <GradientStop Offset="1" Color="#F20A1428" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="SwappGlassEdgeBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+        <GradientStop Offset="0" Color="#80DCEBFF" />
+        <GradientStop Offset="0.3" Color="#332B4C7E" />
+        <GradientStop Offset="0.7" Color="#331D4ED8" />
+        <GradientStop Offset="1" Color="#9922D3EE" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="SwappAccentGradient" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#8AF0FD" />
+        <GradientStop Offset="0.5" Color="#22D3EE" />
+        <GradientStop Offset="1" Color="#0EB5DB" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="SwappAccentHoverGradient" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#C4F8FF" />
+        <GradientStop Offset="0.5" Color="#5EE3F7" />
+        <GradientStop Offset="1" Color="#22D3EE" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="SwappSelectionBrush" StartPoint="0%,0%" EndPoint="100%,0%">
+        <GradientStop Offset="0" Color="#4D22D3EE" />
+        <GradientStop Offset="1" Color="#141D4ED8" />
+      </LinearGradientBrush>
+      <RadialGradientBrush x:Key="SwappGlowBrush" Center="85%,0%" GradientOrigin="85%,0%" RadiusX="70%" RadiusY="60%">
+        <GradientStop Offset="0" Color="#2622D3EE" />
+        <GradientStop Offset="0.5" Color="#101D4ED8" />
+        <GradientStop Offset="1" Color="#001D4ED8" />
+      </RadialGradientBrush>
+      <BoxShadows x:Key="SwappCardShadow">0 6 18 0 #50000000</BoxShadows>
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="Light">
+      <SolidColorBrush x:Key="PageBrush" Color="#F4F7FB" />
+      <SolidColorBrush x:Key="SurfaceBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="SurfaceAltBrush" Color="#EEF3FA" />
+      <SolidColorBrush x:Key="SubtleBorderBrush" Color="#D3DEEE" />
+      <SolidColorBrush x:Key="TextPrimaryBrush" Color="#0F172A" />
+      <SolidColorBrush x:Key="TextSecondaryBrush" Color="#4B5B75" />
+      <SolidColorBrush x:Key="IconBrush" Color="#334155" />
+      <SolidColorBrush x:Key="AccentBrush" Color="#0891B2" />
+      <SolidColorBrush x:Key="AccentStrongBrush" Color="#0E7490" />
+      <SolidColorBrush x:Key="AccentSoftBrush" Color="#330891B2" />
+      <SolidColorBrush x:Key="AccentFaintBrush" Color="#140891B2" />
+      <SolidColorBrush x:Key="OnAccentBrush" Color="#03121F" />
+      <SolidColorBrush x:Key="DangerBrush" Color="#C53049" />
+      <SolidColorBrush x:Key="SuccessBrush" Color="#047857" />
+      <SolidColorBrush x:Key="AccentEdgeBrush" Color="#0E9FBF" />
+      <SolidColorBrush x:Key="FocusRingBrush" Color="#0F172A" />
+      <SolidColorBrush x:Key="NavHoverBrush" Color="#E3ECF8" />
+      <SolidColorBrush x:Key="ButtonBackground" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#EAF1FB" />
+      <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#DCE7F6" />
+      <SolidColorBrush x:Key="ButtonBackgroundDisabled" Color="#EEF1F6" />
+      <SolidColorBrush x:Key="ButtonForeground" Color="#0F172A" />
+      <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="#0F172A" />
+      <SolidColorBrush x:Key="ButtonForegroundPressed" Color="#0F172A" />
+      <SolidColorBrush x:Key="ButtonForegroundDisabled" Color="#8592A8" />
+      <SolidColorBrush x:Key="ButtonBorderBrush" Color="#C3D2E8" />
+      <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="#8FAEDB" />
+      <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="#0891B2" />
+      <SolidColorBrush x:Key="ButtonBorderBrushDisabled" Color="#DDE4EF" />
+      <SolidColorBrush x:Key="AccentButtonForeground" Color="#03121F" />
+      <SolidColorBrush x:Key="AccentButtonForegroundPointerOver" Color="#03121F" />
+      <SolidColorBrush x:Key="AccentButtonForegroundPressed" Color="#03121F" />
+      <SolidColorBrush x:Key="TextControlBackground" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#F7FAFF" />
+      <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="TextControlForeground" Color="#0F172A" />
+      <SolidColorBrush x:Key="TextControlForegroundPointerOver" Color="#0F172A" />
+      <SolidColorBrush x:Key="TextControlForegroundFocused" Color="#0F172A" />
+      <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="#66758F" />
+      <SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver" Color="#66758F" />
+      <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused" Color="#66758F" />
+      <SolidColorBrush x:Key="TextControlBorderBrush" Color="#C3D2E8" />
+      <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#8FAEDB" />
+      <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="#0891B2" />
+      <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundChecked" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPointerOver" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPressed" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundIndeterminate" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundIndeterminatePointerOver" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundIndeterminatePressed" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeUnchecked" Color="#64789C" />
+      <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeUncheckedPointerOver" Color="#64789C" />
+      <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeUncheckedPressed" Color="#64789C" />
+      <SolidColorBrush x:Key="ToggleSwitchKnobFillOn" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPointerOver" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPressed" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="MenuFlyoutPresenterBackground" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="ToolTipBackground" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush" Color="#C3D2E8" />
+      <SolidColorBrush x:Key="MenuFlyoutPresenterBorderBrush" Color="#C3D2E8" />
+      <SolidColorBrush x:Key="ToolTipBorderBrush" Color="#C3D2E8" />
+      <SolidColorBrush x:Key="ToolTipForeground" Color="#0F172A" />
+      <SolidColorBrush x:Key="MenuFlyoutItemBackground" Color="Transparent" />
+      <SolidColorBrush x:Key="MenuFlyoutItemBackgroundPointerOver" Color="#E6EEF9" />
+      <SolidColorBrush x:Key="MenuFlyoutItemBackgroundPressed" Color="#DCE7F6" />
+      <SolidColorBrush x:Key="MenuFlyoutItemBackgroundDisabled" Color="Transparent" />
+      <SolidColorBrush x:Key="MenuFlyoutItemForeground" Color="#0F172A" />
+      <SolidColorBrush x:Key="MenuFlyoutItemForegroundPointerOver" Color="#0E7490" />
+      <SolidColorBrush x:Key="MenuFlyoutItemForegroundPressed" Color="#0E7490" />
+      <SolidColorBrush x:Key="MenuFlyoutItemForegroundDisabled" Color="#94A3B8" />
+      <SolidColorBrush x:Key="MenuFlyoutItemKeyboardAcceleratorTextForeground" Color="#475569" />
+      <SolidColorBrush x:Key="MenuFlyoutItemKeyboardAcceleratorTextForegroundPointerOver" Color="#0E7490" />
+      <SolidColorBrush x:Key="MenuFlyoutItemKeyboardAcceleratorTextForegroundPressed" Color="#0E7490" />
+      <SolidColorBrush x:Key="MenuFlyoutItemKeyboardAcceleratorTextForegroundDisabled" Color="#94A3B8" />
+      <SolidColorBrush x:Key="MenuFlyoutSubItemChevron" Color="#334155" />
+      <SolidColorBrush x:Key="MenuFlyoutSubItemChevronPointerOver" Color="#0E7490" />
+      <SolidColorBrush x:Key="MenuFlyoutSubItemChevronPressed" Color="#0E7490" />
+      <SolidColorBrush x:Key="MenuFlyoutSubItemChevronSubMenuOpened" Color="#0E7490" />
+      <SolidColorBrush x:Key="MenuFlyoutSubItemChevronDisabled" Color="#94A3B8" />
+      <LinearGradientBrush x:Key="SwappWindowBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+        <GradientStop Offset="0" Color="#FFFFFF" />
+        <GradientStop Offset="0.45" Color="#F4F7FB" />
+        <GradientStop Offset="1" Color="#EAF0FA" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="SwappCardBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+        <GradientStop Offset="0" Color="#FFFFFFFF" />
+        <GradientStop Offset="1" Color="#F7FAFF" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="SwappGlassEdgeBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+        <GradientStop Offset="0" Color="#B9C9E4" />
+        <GradientStop Offset="0.3" Color="#D3DEEE" />
+        <GradientStop Offset="0.7" Color="#C9D6F2" />
+        <GradientStop Offset="1" Color="#990891B2" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="SwappAccentGradient" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#67E3F5" />
+        <GradientStop Offset="0.5" Color="#22D3EE" />
+        <GradientStop Offset="1" Color="#0EB5DB" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="SwappAccentHoverGradient" StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#A5F0FB" />
+        <GradientStop Offset="0.5" Color="#4FDCF2" />
+        <GradientStop Offset="1" Color="#17C4E3" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="SwappSelectionBrush" StartPoint="0%,0%" EndPoint="100%,0%">
+        <GradientStop Offset="0" Color="#400891B2" />
+        <GradientStop Offset="1" Color="#141D4ED8" />
+      </LinearGradientBrush>
+      <RadialGradientBrush x:Key="SwappGlowBrush" Center="85%,0%" GradientOrigin="85%,0%" RadiusX="70%" RadiusY="60%">
+        <GradientStop Offset="0" Color="#2222D3EE" />
+        <GradientStop Offset="0.5" Color="#0C1D4ED8" />
+        <GradientStop Offset="1" Color="#001D4ED8" />
+      </RadialGradientBrush>
+      <BoxShadows x:Key="SwappCardShadow">0 4 14 0 #18102A4A</BoxShadows>
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

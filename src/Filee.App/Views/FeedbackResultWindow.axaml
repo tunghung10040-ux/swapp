@@ -1,0 +1,16 @@
+<!-- How sending the feedback went: a small card in the middle of the screen that closes by itself. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Filee.App.Views.FeedbackResultWindow"
+        Title="{DynamicResource feedback.title}"
+        Icon="avares://Swapp/Assets/Icons/swapp.ico"
+        Width="360" SizeToContent="Height" CanResize="False" Topmost="True" ShowInTaskbar="False"
+        Background="{DynamicResource SwappWindowBrush}"
+        WindowStartupLocation="CenterScreen">
+  <StackPanel Margin="24,22" Spacing="14">
+    <PathIcon x:Name="Mark" Width="40" Height="40" />
+    <TextBlock x:Name="Message" TextWrapping="Wrap" TextAlignment="Center" FontSize="14" />
+    <Button Classes="accent" HorizontalAlignment="Center" MinWidth="110" HorizontalContentAlignment="Center"
+            Content="{DynamicResource feedback.close}" Click="OnClose" IsDefault="True" IsCancel="True" />
+  </StackPanel>
+</Window>

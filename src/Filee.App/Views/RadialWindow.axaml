@@ -1,0 +1,136 @@
+<!--
+  Borderless, transparent, always-on-top window that hosts the live donut toolbar at the cursor.
+  It is created once and reused (shown/hidden) so it appears instantly.
+  ShowActivated=False: during a file drag it must not steal focus from Explorer, or the drag would break.
+-->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:c="using:Filee.App.Controls"
+        xmlns:vm="using:Filee.App.ViewModels"
+        xmlns:p="using:Filee.Core.Presets"
+        x:Class="Filee.App.Views.RadialWindow"
+        x:DataType="vm:RadialViewModel"
+        Title="Filee Donut"
+        WindowDecorations="None"
+        Background="Transparent"
+        TransparencyLevelHint="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        CanResize="False"
+        SizeToContent="WidthAndHeight">
+  <Window.Styles>
+    <!-- The download badge pops up above the progress ring and pops away once the files are saved. -->
+    <Style Selector="Border.download-badge">
+      <Setter Property="Opacity" Value="0" />
+      <Setter Property="RenderTransform" Value="scale(0.6)" />
+      <Setter Property="Transitions">
+        <Transitions>
+          <DoubleTransition Property="Opacity" Duration="0:0:0.16" />
+          <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.22" Easing="BackEaseOut" />
+        </Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="Border.download-badge.shown">
+      <Setter Property="Opacity" Value="1" />
+      <Setter Property="RenderTransform" Value="scale(1)" />
+    </Style>
+
+    <!-- The "More" card: fades and slides in, unless reduced motion is on. -->
+    <Style Selector="Window:not(.reduced-motion) Border.more-card">
+      <Style.Animations>
+        <Animation Duration="0:0:0.18" Easing="CubicEaseOut" FillMode="Both">
+          <KeyFrame Cue="0%">
+            <Setter Property="Opacity" Value="0" />
+            <Setter Property="TranslateTransform.Y" Value="8" />
+          </KeyFrame>
+          <KeyFrame Cue="100%">
+            <Setter Property="Opacity" Value="1" />
+            <Setter Property="TranslateTransform.Y" Value="0" />
+          </KeyFrame>
+        </Animation>
+      </Style.Animations>
+    </Style>
+    <Style Selector="ListBox.more-list ListBoxItem">
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="Margin" Value="0,1" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="ListBox.more-list ListBoxItem /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="{DynamicResource SoftRadiusSmall}" />
+      <Setter Property="Padding" Value="10,7" />
+    </Style>
+    <Style Selector="ListBox.more-list ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource SwappSelectionBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource AccentSoftBrush}" />
+    </Style>
+    <Style Selector="ListBox.more-list ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource SwappSelectionBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+    </Style>
+
+    <Style Selector="Window.reduced-motion Border.download-badge">
+      <Setter Property="Transitions" Value="{x:Null}" />
+    </Style>
+  </Window.Styles>
+  <Panel x:Name="Root" Background="{Binding HitBackground}" DragDrop.AllowDrop="True">
+    <c:DonutMenu x:Name="Donut"
+                 Opacity="{Binding DonutOpacity}"
+                 Items="{Binding Items}"
+                 CenterTitle="{Binding CenterTitle}"
+                 CenterSubtitle="{Binding CenterSubtitle}"
+                 CenterNotice="{Binding CenterNotice}"
+                 OuterRadius="{Binding OuterRadius}"
+                 HoleRatio="{Binding HoleRatio}"
+                 SliceOpacity="{Binding SliceOpacity}"
+                 ShowCaptions="{Binding ShowCaptions}"
+                 TickProgress="{Binding TickProgress}"
+                 ProgressCaption="{Binding ProgressCaption}"
+                 LabelScale="{Binding LabelScale}"
+                 DefaultShow="{Binding DefaultShow}"
+                 GroupRingSize="{Binding GroupRingSize}"
+                 GroupRingSpread="{Binding GroupRingSpread}"
+                 ReserveSubRing="{Binding ReserveSubRing}"
+                 CanFlip="{Binding CanFlip}"
+                 CenterHint="{Binding FlipHint}"
+                 CenterHintWheel="{Binding FlipHintWheel}"
+                 FlipKey="{Binding FlipKey}"
+                 FlipWithWheel="{Binding FlipWithWheel}" />
+    <Popup x:Name="MorePopup" PlacementTarget="{Binding #Donut}" IsLightDismissEnabled="False">
+      <!-- The margin leaves room for the shadow. -->
+      <Border Classes="more-card" PointerEntered="OnMorePopupEntered" PointerExited="OnMorePopupExited" Width="250" Margin="8" Padding="8"
+              Background="{DynamicResource SwappCardBrush}" BorderBrush="{DynamicResource SwappGlassEdgeBrush}" BorderThickness="1"
+              CornerRadius="16" BoxShadow="0 4 8 0 #90000000">
+        <StackPanel Spacing="8">
+          <TextBox x:Name="MoreSearch" Watermark="Search formats" TextChanged="OnMoreSearchChanged" CornerRadius="10" MinHeight="34"
+                   VerticalContentAlignment="Center" />
+          <ListBox x:Name="MoreList" Classes="more-list" MaxHeight="280" Background="Transparent" SelectionChanged="OnMoreSelected">
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="p:Preset">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                  <TextBlock Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                  <Border Grid.Column="1" CornerRadius="6" Padding="6,1" Background="{DynamicResource AccentFaintBrush}">
+                    <TextBlock Text="{Binding TargetFormat}" FontSize="11" FontWeight="Bold"
+                               Foreground="{DynamicResource AccentStrongBrush}" />
+                  </Border>
+                </Grid>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </StackPanel>
+      </Border>
+    </Popup>
+    <!-- Centred on the donut and lifted just above the ring (DonutMenu.RingRadius 36, its stroke and plate). -->
+    <Panel HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False"
+           RenderTransform="translate(0px, -70px)">
+      <Border x:Name="DownloadBadge" Classes="download-badge" Classes.shown="{Binding ProgressJob.IsDownloading, FallbackValue=False}"
+              Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource AccentBrush}" BorderThickness="1"
+              BoxShadow="0 0 14 0 #7722D3EE" CornerRadius="{DynamicResource SoftRadius}" Padding="10,4" RenderTransformOrigin="50%,100%">
+        <TextBlock Text="{Binding ProgressJob.DownloadText, FallbackValue=''}" FontSize="12" FontWeight="SemiBold" />
+      </Border>
+    </Panel>
+  </Panel>
+</Window>

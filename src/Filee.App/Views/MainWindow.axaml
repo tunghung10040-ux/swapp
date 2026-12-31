@@ -1,0 +1,150 @@
+<!-- Main window = settings: navigation on the left, current page on the right. Closing hides to the tray. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Filee.App.ViewModels"
+        xmlns:views="using:Filee.App.Views"
+        x:Class="Filee.App.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Swapp"
+        Icon="avares://Swapp/Assets/Icons/swapp.ico"
+        Width="1080" Height="760" MinWidth="820" MinHeight="560"
+        Background="{DynamicResource SwappWindowBrush}"
+        WindowStartupLocation="CenterScreen">
+  <Window.Styles>
+    <Style Selector="ListBox.nav ListBoxItem">
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="Margin" Value="0,2" />
+    </Style>
+    <Style Selector="ListBox.nav ListBoxItem /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="{DynamicResource SoftRadius}" />
+    </Style>
+    <Style Selector="ListBox.nav ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource NavHoverBrush}" />
+    </Style>
+    <Style Selector="ListBox.nav ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource SwappSelectionBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource AccentSoftBrush}" />
+    </Style>
+    <Style Selector="ListBox.nav ListBoxItem:focus-visible /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+    </Style>
+    <Style Selector="ListBox.nav ListBoxItem:selected PathIcon.navicon">
+      <Setter Property="Foreground" Value="{DynamicResource AccentStrongBrush}" />
+    </Style>
+    <Style Selector="ListBox.nav ListBoxItem:selected TextBlock">
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <!-- The on/off pairs above the logo. -->
+    <Style Selector="TextBlock.seg-label">
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    </Style>
+    <Style Selector="Button.seg">
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="Padding" Value="4,7" />
+      <Setter Property="FontSize" Value="12" />
+    </Style>
+  </Window.Styles>
+
+  <Grid ColumnDefinitions="Auto,*">
+    <!-- Ambient light behind the page, echoing the glow under the logo. -->
+    <Border Grid.Column="1" IsHitTestVisible="False" Background="{DynamicResource SwappGlowBrush}" />
+
+    <!-- Navigation: full width with titles, or collapsed to an icon rail (tooltips instead of text). The width animates. -->
+    <Border Classes="navpane" Width="{Binding NavWidth}" ClipToBounds="True"
+            Background="{DynamicResource SwappCardBrush}" BorderBrush="{DynamicResource SubtleBorderBrush}" BorderThickness="0,0,1,0">
+      <DockPanel Margin="{Binding NavPadding}">
+        <StackPanel DockPanel.Dock="Top" Classes="navheader" Orientation="Horizontal" Spacing="10">
+          <Border CornerRadius="9" BoxShadow="0 0 16 0 #5522D3EE" VerticalAlignment="Center">
+            <Image Source="avares://Swapp/Assets/Icons/swapp-logo.png" Width="32" Height="32" />
+          </Border>
+          <StackPanel VerticalAlignment="Center" IsVisible="{Binding !IsNavCollapsed}">
+            <TextBlock Text="Swapp" FontSize="18" FontWeight="Bold" />
+            <TextBlock Classes="caption" Text="{DynamicResource app.tagline}" />
+          </StackPanel>
+        </StackPanel>
+        <!-- Bottom up: collapse button, version, logo. -->
+        <Button DockPanel.Dock="Bottom" Classes="icon navtoggle" Margin="0,8,0,0" HorizontalAlignment="Center" Command="{Binding ToggleNavCommand}"
+                ToolTip.Tip="{Binding NavToggleTip}" ToolTip.Placement="Right" AutomationProperties.Name="{Binding NavToggleTip}">
+          <PathIcon Width="17" Height="17" Data="{StaticResource Icon.Sidebar}" />
+        </Button>
+        <StackPanel DockPanel.Dock="Bottom" Spacing="6" Margin="0,12,0,0" IsVisible="{Binding !IsNavCollapsed}">
+          <Image Source="/Assets/Images/kaisa.png" Width="72" Height="48" Stretch="Uniform"
+                 RenderOptions.BitmapInterpolationMode="HighQuality" HorizontalAlignment="Center" />
+          <TextBlock x:Name="VersionLabel" Classes="caption" HorizontalAlignment="Center" Text="{Binding VersionText}" />
+        </StackPanel>
+        <!-- Quick switches, right above the logo: one of the two in each pair is on. -->
+        <StackPanel DockPanel.Dock="Bottom" Spacing="8" Margin="0,12,0,0" IsVisible="{Binding !IsNavCollapsed}">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="seg-label" Text="{DynamicResource nav.theme}" />
+              <Grid ColumnDefinitions="*,6,*">
+              <Button Classes="seg" Classes.accent="{Binding IsLightTheme}" Command="{Binding SetThemeCommand}" CommandParameter="light"
+                      Content="{DynamicResource nav.theme_light}" />
+              <Button Grid.Column="2" Classes="seg" Classes.accent="{Binding IsDarkTheme}" Command="{Binding SetThemeCommand}" CommandParameter="dark"
+                      Content="{DynamicResource nav.theme_dark}" />
+              </Grid>
+          </StackPanel>
+          <StackPanel Spacing="4">
+            <TextBlock Classes="seg-label" Text="{DynamicResource nav.language}" />
+              <Grid ColumnDefinitions="*,6,*">
+              <Button Classes="seg" Classes.accent="{Binding IsVietnamese}" Command="{Binding SetLanguageCommand}" CommandParameter="vi"
+                      Content="VI" />
+              <Button Grid.Column="2" Classes="seg" Classes.accent="{Binding IsEnglish}" Command="{Binding SetLanguageCommand}" CommandParameter="en"
+                      Content="EN" />
+              </Grid>
+          </StackPanel>
+        </StackPanel>
+        <!-- Bottom: the running version, and a download button when a newer release is out. -->
+        <StackPanel DockPanel.Dock="Bottom" Spacing="8" Margin="4,12,4,0">
+          <!-- Collapsed: the same actions as icons only, each with a tooltip -->
+          <StackPanel Spacing="8" IsVisible="{Binding IsNavCollapsed}">
+            <Button Classes.accent="{Binding !Updates.IsOptional}" Padding="8,6" HorizontalAlignment="Stretch"
+                    Command="{Binding DownloadUpdateCommand}" IsVisible="{Binding Updates.IsUpdateAvailable}"
+                    ToolTip.Tip="{Binding UpdateTip}" ToolTip.Placement="Right">
+              <PathIcon Width="14" Height="14" Data="{StaticResource Icon.Download}" />
+            </Button>
+          </StackPanel>
+          <!-- Expanded -->
+          <StackPanel Spacing="8" IsVisible="{Binding !IsNavCollapsed}">
+            <!-- Accent for required and recommended updates, plain for optional ones -->
+            <Button x:Name="UpdateButton" Classes.accent="{Binding !Updates.IsOptional}" HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Stretch"
+                    Command="{Binding DownloadUpdateCommand}" IsVisible="{Binding Updates.IsUpdateAvailable}"
+                    ToolTip.Tip="{Binding UpdateTip}">
+              <Grid ColumnDefinitions="Auto,*">
+                <PathIcon Width="14" Height="14" Margin="0,0,8,0" Data="{StaticResource Icon.Download}" />
+                <TextBlock Grid.Column="1" VerticalAlignment="Center" Text="{Binding UpdateText}" TextTrimming="CharacterEllipsis" />
+              </Grid>
+            </Button>
+            <!-- The project on GitHub, and sponsoring it -->
+          </StackPanel>
+        </StackPanel>
+        <ListBox Classes="nav" ItemsSource="{Binding Items}" SelectedItem="{Binding SelectedItem}">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="vm:NavItem">
+              <!-- Fills the whole row, so the tooltip (collapsed only) shows anywhere on it -->
+              <Border Background="Transparent" Padding="12,9" ToolTip.Tip="{Binding Tip}" ToolTip.Placement="Right"
+                      AutomationProperties.Name="{Binding Title}">
+                <StackPanel Classes="navitem" Orientation="Horizontal" Spacing="12">
+                  <PathIcon Classes="navicon" Width="17" Height="17" Data="{Binding Icon}" />
+                  <TextBlock Text="{Binding Title}" VerticalAlignment="Center" IsVisible="{Binding ShowTitle}" />
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </DockPanel>
+    </Border>
+
+    <!-- Page -->
+    <ScrollViewer Grid.Column="1" x:Name="PageScroller" VerticalScrollBarVisibility="{Binding PageScroll}">
+      <ContentControl Classes="page" Content="{Binding CurrentPage}" Margin="32,26,32,32" MaxWidth="980" HorizontalAlignment="Stretch" />
+    </ScrollViewer>
+    <!-- Export… / Import… ask what to include on a card over the whole window (see LibraryPartsCard). -->
+    <views:LibraryPartsCard x:Name="PartsCard" Grid.ColumnSpan="2" />
+  </Grid>
+</Window>
