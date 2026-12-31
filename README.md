@@ -3,7 +3,7 @@
 **Chuyển đổi định dạng file ngay tại con trỏ chuột, xử lý hoàn toàn trên máy tính của bạn.**  
 *Convert files right at your cursor, processed 100% locally on your computer.*
 
-📥 **[Tải về phiên bản mới nhất / Download Latest (Swapp-Setup-v1.0.exe)](https://github.com)**
+📥 **[Tải về phiên bản mới nhất / Download Latest (Swapp-Setup-v1.1.zip)](https://github.com)**
 
 ![Uploading Swapp-ezgif.com-video-to-gif-converter.gif…]()
 ---
@@ -21,7 +21,7 @@ Swapp chuyển đổi ảnh, PDF, tài liệu Office, file nén, âm thanh và v
 * **Giao diện & Ngôn ngữ / UI & Languages:** Hỗ trợ giao diện Sáng/Tối, Tiếng Việt và Tiếng Anh.
 
 ### Hướng dẫn sử dụng / How to Use
-1. **Cài đặt / Install:** Chạy `Swapp-Setup-v1.0.exe` (không cần quyền Admin). Nếu Windows SmartScreen hiện cảnh báo, bấm **More info** → **Run anyway**.
+1. **Cài đặt / Install:** Giải nén tệp `Swapp-Setup-v1.1.zip` và chạy `Swapp-Setup-v1.1.exe` (không cần quyền Admin). Nếu Windows SmartScreen hiện cảnh báo, bấm **More info** -> **Run anyway**.
 2. **Chọn gói mở rộng / Optional packs:** Chọn cài thêm **LibreOffice** (cho định dạng Office cũ/hiếm) hoặc **FFmpeg** (cho video/âm thanh). Giữ dấu tích mở Swapp ở bước cuối để tải gói đã chọn.
 3. **Chuyển đổi / Convert:** Chuột phải vào file bất kỳ → chọn **Convert with Swapp** *(trên Windows 11, bấm **Show more options** trước)*.
 4. **Chọn định dạng / Pick format:** Bấm vào định dạng đích trên vòng tròn *(nhấn `Tab` hoặc lăn chuột để xem thêm công cụ)*. File mới mặc định lưu ngay cạnh file gốc.
