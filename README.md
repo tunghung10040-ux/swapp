@@ -5,7 +5,7 @@
 
 🌐 **Ngôn ngữ / Language:** [Tiếng Việt](#tiếng-việt) | [English](#english)
 
-📥 **[Tải về phiên bản mới nhất / Download Latest](https://github.com)**
+📥 **[Tải về phiên bản mới nhất / Download Latest]([https://github.com)**](https://github.com/tunghung10040-ux/swapp/releases/latest)**)
 
 ---
 
