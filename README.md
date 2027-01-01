@@ -35,7 +35,7 @@ Swapp chuyển đổi ảnh, PDF, tài liệu Office, file nén, âm thanh và v
 * **Định dạng đặc biệt:** Một số định dạng cần cài thêm Ghostscript, Pandoc hoặc calibre trong trang **Engines**.
 
 ### 🛠️ Công cụ trực tuyến miễn phí khác
-Khám phá thêm bộ công cụ tiện ích web hoàn toàn miễn phí tại **[Bokkie Tools](https://workers.dev)** — hỗ trợ xử lý nhanh nhiều tác vụ trực tiếp trên trình duyệt mà không cần cài đặt.
+Khám phá thêm bộ công cụ tiện ích web hoàn toàn miễn phí tại **[Bokkie Tools](https://tools.bokkie.workers.dev/#/)** — hỗ trợ xử lý nhanh nhiều tác vụ trực tiếp trên trình duyệt mà không cần cài đặt.
 
 ### Ghi công & Bản quyền
 Phát triển bởi **Bokkie** dựa trên dự án mã nguồn mở **Filee** của tác giả **Myeonggu Kim (KnifeLemon)** theo giấy phép [MIT License](LICENSE).
@@ -66,7 +66,7 @@ Swapp converts images, PDFs, Office documents, archives, audio, and video. Pick 
 * **Special formats:** Some formats require installing Ghostscript, Pandoc, or calibre from the **Engines** page.
 
 ### 🛠️ More Free Online Tools
-Explore more free web utilities at **[Bokkie Tools](https://workers.dev)** — fast, browser-based tools with no installation required.
+Explore more free web utilities at **[Bokkie Tools](https://tools.bokkie.workers.dev/#/)** — fast, browser-based tools with no installation required.
 
 ### Credits & License
 Developed by **Bokkie**, based on the open-source project **Filee** by **Myeonggu Kim (KnifeLemon)** under the [MIT License](LICENSE).
